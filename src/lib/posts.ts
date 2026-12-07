@@ -25,6 +25,128 @@ export interface Post {
 
 export const POSTS: Post[] = [
   {
+    slug: "chocolate-olive-oil-mousse",
+    title: "Chocolate olive oil mousse",
+    description: "A chocolate mousse made with olive oil and no butter or cream: my tested half-batch recipe, which oil to use in the bowl and on top, and tips.",
+    excerpt: "Spain's old snack of chocolate, olive oil and salt, turned into a holiday dessert. Olive oil is the only fat, so there is no butter and no cream.",
+    date: "2026-12-10",
+    displayDate: "10 December 2026",
+    readingMinutes: 5,
+    keywords: [
+      "chocolate olive oil mousse",
+      "olive oil dessert",
+      "chocolate mousse without cream",
+      "olive oil for baking",
+      "holiday dessert with olive oil"
+    ],
+    body: [
+      {
+        type: "p",
+        text: "Spain has a snack it has eaten for generations: bread, a piece of dark chocolate, a pour of olive oil and a pinch of salt. In Catalonia it is pa amb xocolata, oli i sal. This mousse takes that idea and turns it into a holiday dessert."
+      },
+      {
+        type: "p",
+        text: "Olive oil is the only fat here, so there is no butter and no cream. The result is soft and satiny, and it shows off a good oil better than almost anything else I make. My version is a half batch for home, based on Nigella Lawson's recipe from At My Table, which was inspired by the mousse at Morito in London."
+      },
+      {
+        type: "p",
+        text: "Serves 3 in small ramekins, or 4 in espresso cups. About 20 minutes hands-on, plus chilling."
+      },
+      {
+        type: "h2",
+        text: "Ingredients"
+      },
+      {
+        type: "list",
+        items: [
+          "75 g (2.6 oz) dark chocolate, 70% cocoa, chopped",
+          "50 ml (3 1/2 tbsp) extra virgin olive oil, smooth and fruity with a little spice",
+          "2 large eggs, at room temperature, separated (pasteurized if needed, see the tips)",
+          "25 g (2 tbsp) caster (superfine) sugar",
+          "A pinch of flaky sea salt for the whites, plus 1/8 tsp for the yolks",
+          "To serve: a few drops of your best new-harvest oil and a few flakes of salt"
+        ]
+      },
+      {
+        type: "h2",
+        text: "Before you start"
+      },
+      {
+        type: "list",
+        items: [
+          "Take the eggs out of the fridge 30 minutes ahead.",
+          "Have two clean bowls ready: one completely grease-free for the whites, and one large bowl for the yolks.",
+          "Keep every drop of water and steam away from the chocolate."
+        ]
+      },
+      {
+        type: "h2",
+        text: "Method"
+      },
+      {
+        type: "list",
+        items: [
+          "Melt. Melt the chocolate gently, in short bursts in the microwave or in a heatproof bowl over barely simmering water. The bowl must not touch the water. Take it off the heat while a few pieces are still solid and stir until smooth.",
+          "Cool and add the oil. Leave the chocolate for about 10 minutes, until warm but not hot. Stir in the olive oil until glossy.",
+          "Whisk the whites. In the grease-free bowl, whisk the whites with a pinch of salt to firm, glossy peaks. Stop before they look dry.",
+          "Whisk the yolks. In the large bowl, whisk the yolks with the sugar and 1/8 tsp salt until pale, thick and about doubled. The same beaters are fine.",
+          "Combine. Pour the chocolate and oil into the yolks a little at a time, folding until smooth.",
+          "Fold. Stir in a third of the whites briskly to loosen the mixture. Fold in the next third gently, then the last third more gently still, scraping the bottom of the bowl. Leave behind any liquid pooled under the whites. Stop when no white streaks remain.",
+          "Chill. Spoon the mousse loosely into cups. For a soft, satiny mousse, chill for 20 minutes and serve. Or chill for 1 hour, then let it stand at room temperature for 40 minutes.",
+          "Serve. Just before serving, add a few drops of olive oil and a few flakes of salt to each cup."
+        ]
+      },
+      {
+        type: "h2",
+        text: "Which olive oil to use"
+      },
+      {
+        type: "p",
+        text: "This recipe uses two oils, and they do different jobs."
+      },
+      {
+        type: "p",
+        text: "In the bowl, choose a smooth, fruity oil with a little spice. On Veritat that means a delicate or medium oil. A raspingly peppery oil folded through the chocolate can take over the whole dessert."
+      },
+      {
+        type: "p",
+        text: "On top, open the robust, early harvest bottle. A robust, peppery oil such as a Picual or Hojiblanca is for the drizzle, not the bowl. A few drops over the cold, dark mousse, with a few flakes of salt, is the finishing touch, and a new-harvest oil is the one to use."
+      },
+      {
+        type: "h2",
+        text: "Tips for a perfect mousse"
+      },
+      {
+        type: "list",
+        items: [
+          "Keep the chocolate dry. If it turns grainy and dull, water or steam got in, which is called seizing. Melt it gently and keep the bowl dry.",
+          "Watch the temperature. Chocolate that is too hot deflates the whites; too cool and it sets in flecks. Warm to the touch is right.",
+          "Whip the whites until glossy and firm, never dry and lumpy.",
+          "Fold up from the bottom and turn the bowl as you go.",
+          "Salt matters. A pinch in the whites, a little in the yolks and a few flakes on top keep the sweetness in check.",
+          "Make ahead. The mousse keeps, loosely covered, for up to 3 days in the fridge. Take it out 40 minutes before serving. It will be a little denser.",
+          "For a crowd, double it. The full recipe serves 6: 150 g (5.3 oz) 70% chocolate, 100 ml (7 tbsp) olive oil, 4 eggs, 50 g (1/4 cup) sugar, and a pinch of salt plus 1/4 tsp. The method is the same."
+        ]
+      },
+      {
+        type: "h2",
+        text: "A note on raw eggs"
+      },
+      {
+        type: "p",
+        text: "This mousse is made with raw eggs. It is not for pregnant guests, young children, the elderly or anyone with a weak immune system unless you use pasteurized-in-shell eggs. They work well, though their whites take about twice as long to whip."
+      },
+      {
+        type: "p",
+        text: "Look for a harvest date on the bottle you drizzle over the top. Every oil in the Veritat directory shows one, so you know how fresh it really is."
+      },
+      {
+        type: "p",
+        text: "Wishing you a sweet end to every holiday meal.\n\nWarmest wishes,\nJulie"
+      }
+    ]
+  },
+  {
     slug: "which-olive-oil-for-which-holiday-dish",
     title: "Which olive oil for which holiday dish",
     description: "A sommelier's guide to olive oil for the holiday table: delicate, medium and robust styles, which to use for each dish, and when to open the best bottle.",
