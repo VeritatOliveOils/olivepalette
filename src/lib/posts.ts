@@ -36,6 +36,108 @@ export interface Post {
 
 export const POSTS: Post[] = [
   {
+    slug: "crispy-sweet-potato-stacks-sage-olive-oil",
+    title: "Crispy sweet potato stacks with sage olive oil",
+    description: "Crispy sweet potato stacks made with sage-infused olive oil instead of brown butter, topped with toasted walnuts. A holiday side for 6.",
+    excerpt: "Thin sweet potato slices tossed in crispy sage olive oil, stacked in a muffin tin and baked until golden. All the flavour of brown butter, with no butter.",
+    date: "2026-12-17",
+    displayDate: "17 December 2026",
+    readingMinutes: 4,
+    keywords: [
+      "sweet potato stacks",
+      "crispy sweet potato stacks",
+      "sage olive oil",
+      "holiday side dish",
+      "cooking with extra virgin olive oil"
+    ],
+    body: [
+      {
+        type: "p",
+        text: "These stacks are a holiday side that looks far more work than it is. Thin slices of sweet potato are tossed in olive oil, stacked in a muffin tin and baked until the edges are deep golden and crisp."
+      },
+      {
+        type: "p",
+        text: "This is a Veritat version with no butter. The idea comes from @cleaneatguide's crispy sweet potato stacks with sage brown butter. Here, sage fried in olive oil takes the place of the brown butter, and toasted walnuts go on top."
+      },
+      {
+        type: "p",
+        text: "Makes 12 stacks, enough for 6. About 1 hour 10 minutes in total."
+      },
+      {
+        type: "h2",
+        text: "Ingredients"
+      },
+      {
+        type: "list",
+        items: [
+          "2 1/2 lb (1.1 kg) sweet potatoes, 3 to 4 medium, peeled",
+          "1/3 cup (80 ml) robust extra virgin olive oil, plus extra for the tin",
+          "12 to 15 fresh sage leaves, plus 1 tbsp chopped sage",
+          "2 garlic cloves, finely grated",
+          "1 tsp kosher salt and plenty of black pepper",
+          "1/3 cup (40 g) walnuts or hazelnuts, toasted and chopped",
+          "Flaky salt",
+          "To finish: 1 tbsp fresh early harvest extra virgin olive oil",
+          "Optional: 1 tbsp honey or maple syrup, for a sweeter, more glazed top"
+        ]
+      },
+      {
+        type: "h2",
+        text: "Method"
+      },
+      {
+        type: "list",
+        items: [
+          "Heat the oven to 400°F (200°C). Brush the 12 cups of a muffin tin well with olive oil.",
+          "Make the sage oil. Warm the 1/3 cup olive oil in a small pan over medium heat. Fry the whole sage leaves for 30 to 60 seconds, until crisp but still green. Lift them onto paper towel. Take the pan off the heat and stir in the garlic, which will cook gently in the warm oil. Let the oil cool for a few minutes.",
+          "Slice the sweet potatoes about 2 mm (1/16 to 1/10 inch) thick, ideally on a mandoline with the guard. Thin, even slices are what make the stacks crisp.",
+          "In a large bowl, toss the slices with most of the sage and garlic oil, the chopped sage, salt and pepper, until every slice is coated. Keep about 2 tbsp of the oil for later.",
+          "Stack the slices in the cups, larger rounds at the bottom, to a little above the rim. They shrink as they bake.",
+          "Cover the tin loosely with foil and bake for 20 minutes. Uncover and bake for another 20 to 25 minutes, until the edges are deep golden and crisp and a knife slides through the centre easily.",
+          "Let them rest for 5 minutes, then run a small knife round each stack and lift it out.",
+          "Brush the tops with the reserved sage oil, mixed with the honey if you are using it. Top with the walnuts, the crispy sage leaves and flaky salt. Finish with a little fresh olive oil."
+        ]
+      },
+      {
+        type: "h2",
+        text: "Which olive oil to use"
+      },
+      {
+        type: "p",
+        text: "Use two oils, one for the heat and one for the finish."
+      },
+      {
+        type: "p",
+        text: "For frying the sage and baking the stacks, choose a robust oil, such as a Picual or Koroneiki."
+      },
+      {
+        type: "p",
+        text: "Save a fresh, green early harvest oil for the raw drizzle at the end. A little poured over the hot stacks just before serving is where a good new oil really shows."
+      },
+      {
+        type: "h2",
+        text: "Tips"
+      },
+      {
+        type: "list",
+        items: [
+          "Frying the sage in the oil gives it the nutty, herby taste of brown butter, with no butter.",
+          "No mandoline? A sharp knife works. Keep the slices even and bake them 5 to 10 minutes longer.",
+          "Make ahead. Bake the stacks earlier in the day, then reheat them uncovered at 400°F (200°C) for 10 minutes so they crisp up again.",
+          "For a sweeter, more glazed top, mix the honey or maple syrup into the reserved sage oil before brushing."
+        ]
+      },
+      {
+        type: "p",
+        text: "Whichever bottle you finish with, look for the harvest date. Every oil in the Veritat directory shows one, so you know how fresh it is."
+      },
+      {
+        type: "p",
+        text: "Wishing you a warm and generous table.\n\nWarmest wishes,\nJulie"
+      }
+    ]
+  },
+  {
     slug: "chocolate-olive-oil-mousse",
     title: "Chocolate olive oil mousse",
     description: "A chocolate mousse made with olive oil and no butter or cream: my tested half-batch recipe, which oil to use in the bowl and on top, and tips.",
