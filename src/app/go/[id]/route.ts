@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSupabase } from "@/lib/supabase";
+import { getSizes } from "@/lib/sizes";
+import type { Product } from "@/lib/types";
 
 /**
  * Affiliate click tracker: /go/<product-id>?utm_source=...
  * Logs a click_event, then redirects to the product's buy_url.
+ * Optional ?size=<ml> picks that size's own link, falling back to buy_url.
  */
 export async function GET(
   req: NextRequest,
@@ -12,13 +15,15 @@ export async function GET(
   const { id } = await params;
   const supabase = getServerSupabase();
 
-  const { data: product } = await supabase
-    .from("products")
-    .select("id, producer_id, buy_url, status")
-    .eq("id", id)
-    .maybeSingle();
+  // select("*") so this works before and after the `sizes` column exists
+  const { data } = await supabase.from("products").select("*").eq("id", id).maybeSingle();
+  const product = data as Product | null;
 
-  if (!product?.buy_url) {
+  const sizeMl = Number(req.nextUrl.searchParams.get("size"));
+  const size = product && sizeMl ? getSizes(product).find((s) => s.size_ml === sizeMl) : undefined;
+  const target = size?.buy_url || product?.buy_url;
+
+  if (!product || !target) {
     return NextResponse.redirect(new URL("/discover", req.url));
   }
 
@@ -33,5 +38,5 @@ export async function GET(
     utm_campaign: sp.get("utm_campaign"),
   });
 
-  return NextResponse.redirect(product.buy_url, 302);
+  return NextResponse.redirect(target, 302);
 }
