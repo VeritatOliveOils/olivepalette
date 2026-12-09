@@ -38,5 +38,22 @@ export async function GET(
     utm_campaign: sp.get("utm_campaign"),
   });
 
-  return NextResponse.redirect(target, 302);
+  return NextResponse.redirect(tagForProducer(target), 302);
+}
+
+/**
+ * Adds "came from Veritat" UTM tags so the producer's own shop reports
+ * (Shopify, WooCommerce, Squarespace, Google Analytics) show orders from Veritat.
+ * Keeps any tags the producer already put on their link.
+ */
+function tagForProducer(target: string): string {
+  try {
+    const url = new URL(target);
+    if (!url.searchParams.has("utm_source")) url.searchParams.set("utm_source", "veritat");
+    if (!url.searchParams.has("utm_medium")) url.searchParams.set("utm_medium", "referral");
+    if (!url.searchParams.has("utm_campaign")) url.searchParams.set("utm_campaign", "veritat_listing");
+    return url.toString();
+  } catch {
+    return target;
+  }
 }
