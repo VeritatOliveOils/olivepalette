@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getSupabase } from "@/lib/supabase";
+import { formatPrice } from "@/lib/constants";
+import { getSizes, sizeRange } from "@/lib/sizes";
 import type { Award, ClickEvent, Product } from "@/lib/types";
 
 type Range = 7 | 30;
@@ -159,7 +161,8 @@ export default function AdminPage() {
                     <p className="text-sm text-olive-600">
                       {p.producers?.name}
                       {p.region ? ` · ${p.region}` : ""}
-                      {p.price_usd != null ? ` · $${Number(p.price_usd).toFixed(2)}` : ""}
+                      {p.price_usd != null ? ` · ${formatPrice(p.price_usd, p.currency)}` : ""}
+                      {getSizes(p).length > 1 ? ` · ${sizeRange(getSizes(p))}` : ""}
                     </p>
                   </div>
                   <div className="flex gap-2">

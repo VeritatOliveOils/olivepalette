@@ -18,6 +18,13 @@ export interface PressItem {
   url?: string | null;
   verified?: boolean;
 }
+/** One bottle size of an oil, with its own price and (optional) buy link. */
+export interface ProductSize {
+  size_ml: number;
+  price: number | null; // in the product's currency
+  buy_url?: string | null; // falls back to the product's buy_url
+}
+
 export type ProductStatus = "pending" | "approved" | "rejected";
 
 export interface Producer {
@@ -66,6 +73,8 @@ export interface Product {
   price_usd: number | null; // the number; currency below says what it's in
   currency: string;
   buy_url: string | null;
+  /** All bottle sizes. Optional: absent until the product_sizes migration runs. */
+  sizes?: ProductSize[];
   image_url: string | null;
   organic: boolean;
   awards: string | null; // legacy free-text, kept for older listings
@@ -112,6 +121,7 @@ export interface ParsedProduct {
   price_usd?: number;
   currency?: string;
   buy_url?: string;
+  sizes?: { size_ml: number; price?: number; buy_url?: string }[];
   image_url?: string;
   organic?: boolean;
   awards?: string;

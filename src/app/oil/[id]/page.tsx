@@ -5,6 +5,7 @@ import { getServerSupabase } from "@/lib/supabase";
 import TasteProfile from "@/components/TasteProfile";
 import OilQrCode from "@/components/OilQrCode";
 import { formatPrice, HIGH_POLYPHENOL_THRESHOLD } from "@/lib/constants";
+import { getSizes } from "@/lib/sizes";
 import type { Product } from "@/lib/types";
 
 export const revalidate = 60;
@@ -24,6 +25,8 @@ export default async function OilPage({
 
   const product = data as Product | null;
   if (!product) notFound();
+  const sizes = getSizes(product);
+  const producerName = product.producers?.name ?? "the producer";
 
   return (
     <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
@@ -145,12 +148,18 @@ export default async function OilPage({
               <dd className="text-olive-900">{product.polyphenols_ppm} mg/kg</dd>
             </>
           )}
-          {product.size_ml && (
+          {sizes.length === 1 && (
             <>
               <dt className="font-semibold text-olive-500">Size</dt>
               <dd className="text-olive-900">
-                {product.size_ml}ml{product.packaging ? ` · ${product.packaging}` : ""}
+                {sizes[0].size_ml}ml{product.packaging ? ` · ${product.packaging}` : ""}
               </dd>
+            </>
+          )}
+          {sizes.length > 1 && product.packaging && (
+            <>
+              <dt className="font-semibold text-olive-500">Packaging</dt>
+              <dd className="text-olive-900">{product.packaging}</dd>
             </>
           )}
           {(product.producers?.shipping_regions?.length ?? 0) > 0 && (
@@ -215,22 +224,61 @@ export default async function OilPage({
           </div>
         )}
 
-        <div className="mt-8 flex items-center gap-4">
-          {product.price_usd != null && (
-            <span className="font-serif text-3xl font-bold text-olive-900">
-              {formatPrice(product.price_usd, product.currency)}
-            </span>
-          )}
-          {product.buy_url ? (
-            <a href={`/go/${product.id}`} className="btn-primary !px-8 !py-3">
-              Buy from {product.producers?.name ?? "the producer"} →
-            </a>
-          ) : (
-            <span className="text-sm text-olive-500">
-              Contact the producer to purchase.
-            </span>
-          )}
-        </div>
+        {sizes.length > 1 ? (
+          <div className="mt-8">
+            <h2 className="mb-2 font-serif text-lg font-bold text-olive-900">
+              Sizes &amp; prices
+            </h2>
+            <ul className="space-y-2">
+              {sizes.map((s) => (
+                <li
+                  key={s.size_ml}
+                  className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-olive-200 bg-white px-4 py-3"
+                >
+                  <span className="w-20 font-semibold text-olive-900">{s.size_ml} ml</span>
+                  <span className="font-serif text-xl font-bold text-olive-900">
+                    {formatPrice(s.price, product.currency) ?? "—"}
+                  </span>
+                  {s.buy_url || product.buy_url ? (
+                    <a
+                      href={`/go/${product.id}?size=${s.size_ml}`}
+                      className="btn-primary ml-auto !px-5 !py-2 text-sm"
+                    >
+                      Buy {s.size_ml} ml →
+                    </a>
+                  ) : (
+                    <span className="ml-auto text-sm text-olive-500">
+                      Contact the producer
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {sizes.some((s) => s.buy_url || product.buy_url) && (
+              <p className="mt-2 text-xs text-olive-500">Sold by {producerName}.</p>
+            )}
+          </div>
+        ) : (
+          <div className="mt-8 flex items-center gap-4">
+            {(sizes[0]?.price ?? product.price_usd) != null && (
+              <span className="font-serif text-3xl font-bold text-olive-900">
+                {formatPrice(sizes[0]?.price ?? product.price_usd, product.currency)}
+              </span>
+            )}
+            {sizes[0]?.buy_url || product.buy_url ? (
+              <a
+                href={`/go/${product.id}${sizes[0] ? `?size=${sizes[0].size_ml}` : ""}`}
+                className="btn-primary !px-8 !py-3"
+              >
+                Buy from {producerName} →
+              </a>
+            ) : (
+              <span className="text-sm text-olive-500">
+                Contact the producer to purchase.
+              </span>
+            )}
+          </div>
+        )}
 
         <div className="mt-8 max-w-xs">
           <OilQrCode productId={product.id} name={product.name} />

@@ -1,9 +1,12 @@
 import { isWiooMember } from "@/lib/wioo";
 import Link from "next/link";
 import { formatPrice } from "@/lib/constants";
+import { getSizes, lowestPrice, sizeRange } from "@/lib/sizes";
 import type { Product } from "@/lib/types";
 
 export default function ProductCard({ product }: { product: Product }) {
+  const sizes = getSizes(product);
+  const fromPrice = formatPrice(lowestPrice(sizes, product.price_usd), product.currency);
   return (
     <Link href={`/oil/${product.id}`} className="card card-hover group flex flex-col p-5">
       <div className="mb-4 flex h-44 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-b from-olive-50 to-olive-100 text-5xl">
@@ -53,10 +56,19 @@ export default function ProductCard({ product }: { product: Product }) {
 
       <div className="mt-auto flex items-baseline justify-between border-t border-olive-100 pt-4">
         <span className="font-serif text-xl font-bold text-olive-900">
-          {formatPrice(product.price_usd, product.currency) ?? "—"}
+          {fromPrice ? (
+            <>
+              {sizes.length > 1 && (
+                <span className="mr-1 font-sans text-xs font-normal text-olive-500">from</span>
+              )}
+              {fromPrice}
+            </>
+          ) : (
+            "—"
+          )}
         </span>
-        {product.size_ml != null && (
-          <span className="text-xs text-olive-500">{product.size_ml}ml</span>
+        {sizes.length > 0 && (
+          <span className="text-xs text-olive-500">{sizeRange(sizes)}</span>
         )}
       </div>
     </Link>

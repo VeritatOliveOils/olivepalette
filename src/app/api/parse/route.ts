@@ -31,11 +31,16 @@ Return ONLY a JSON object (no markdown fences, no commentary) with any of these 
   "bitterness": number,           // 0-10
   "pungency": number,             // 0-10
   "polyphenols_ppm": number,      // mg/kg (ppm) if stated
-  "size_ml": number,              // convert oz to ml if needed (1 oz = 29.57 ml)
+  "size_ml": number,              // convert oz to ml if needed (1 oz = 29.57 ml); the smallest/default size
   "packaging": string,            // "glass", "tin", or "bag-in-box" if stated
   "price_usd": number,            // the number only, in whatever currency the page shows
   "currency": string,             // ISO code of that price: "USD", "EUR", "GBP", "TRY"…
   "buy_url": string,              // full URL if present
+  "sizes": [                      // EVERY bottle size this same oil is sold in, if more than one is listed
+    { "size_ml": number,          // ml (convert oz: 1 oz = 29.57 ml)
+      "price": number,            // that size's price, same currency as above
+      "buy_url": string }         // link for that size ONLY if the page gives a distinct one
+  ],
   "organic": boolean,             // true ONLY if explicitly certified/stated
   "awards_json": [                // competition awards, one object each
     { "competition": string,      // e.g. "NYIOOC World Olive Oil Competition"

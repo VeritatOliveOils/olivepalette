@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getSupabase } from "@/lib/supabase";
-import { normalizeUrl, SHIPPING_REGIONS } from "@/lib/constants";
+import { formatPrice, normalizeUrl, SHIPPING_REGIONS } from "@/lib/constants";
+import { getSizes, sizeRange } from "@/lib/sizes";
 import PressEditor from "@/components/PressEditor";
 import type { PressItem, Producer, Product } from "@/lib/types";
 
@@ -417,7 +418,8 @@ export default function DashboardPage() {
                   {[
                     p.intensity,
                     p.flavor_tags.slice(0, 3).join(", "),
-                    p.price_usd != null ? `$${Number(p.price_usd).toFixed(2)}` : null,
+                    p.price_usd != null ? formatPrice(p.price_usd, p.currency) : null,
+                    sizeRange(getSizes(p)),
                   ]
                     .filter(Boolean)
                     .join(" · ")}

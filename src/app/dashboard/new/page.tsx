@@ -13,7 +13,28 @@ import {
   PACKAGING_OPTIONS,
 } from "@/lib/constants";
 import AwardsEditor from "@/components/AwardsEditor";
-import type { Award, ParsedProduct } from "@/lib/types";
+import { getSizes } from "@/lib/sizes";
+import type { Award, ParsedProduct, ProductSize } from "@/lib/types";
+
+/** One editable size row: bottle size, its price, optional link for that size. */
+type SizeRow = { size_ml: string; price: string; buy_url: string };
+const EMPTY_SIZE: SizeRow = { size_ml: "", price: "", buy_url: "" };
+
+/** Size rows from a parsed listing — prefers the `sizes` list, else single size/price. */
+function sizeRowsFromParsed(p: ParsedProduct): SizeRow[] {
+  const rows = (p.sizes ?? [])
+    .filter((s) => s && s.size_ml)
+    .map((s) => ({
+      size_ml: String(s.size_ml),
+      price: s.price?.toString() ?? "",
+      buy_url: s.buy_url ?? "",
+    }));
+  if (rows.length > 0) return rows;
+  if (p.size_ml != null || p.price_usd != null) {
+    return [{ size_ml: p.size_ml?.toString() ?? "", price: p.price_usd?.toString() ?? "", buy_url: "" }];
+  }
+  return [{ ...EMPTY_SIZE }];
+}
 
 type Draft = {
   name: string;
@@ -33,9 +54,8 @@ type Draft = {
   bitterness: string;
   pungency: string;
   polyphenols_ppm: string;
-  size_ml: string;
+  sizes: SizeRow[];
   packaging: string;
-  price_usd: string;
   currency: string;
   buy_url: string;
   image_url: string;
@@ -63,9 +83,8 @@ const EMPTY: Draft = {
   bitterness: "",
   pungency: "",
   polyphenols_ppm: "",
-  size_ml: "",
+  sizes: [{ ...EMPTY_SIZE }],
   packaging: "",
-  price_usd: "",
   currency: "USD",
   buy_url: "",
   image_url: "",
@@ -135,9 +154,16 @@ function NewProductForm() {
           bitterness: p.bitterness?.toString() ?? "",
           pungency: p.pungency?.toString() ?? "",
           polyphenols_ppm: p.polyphenols_ppm?.toString() ?? "",
-          size_ml: p.size_ml?.toString() ?? "",
+          sizes: (() => {
+            const rows = getSizes(p).map((s) => ({
+              size_ml: String(s.size_ml),
+              price: s.price?.toString() ?? "",
+              // only show a per-size link when it differs from the main buy link
+              buy_url: s.buy_url && s.buy_url !== p.buy_url ? s.buy_url : "",
+            }));
+            return rows.length > 0 ? rows : [{ ...EMPTY_SIZE }];
+          })(),
           packaging: p.packaging ?? "",
-          price_usd: p.price_usd?.toString() ?? "",
           currency: p.currency ?? "USD",
           buy_url: p.buy_url ?? "",
           image_url: p.image_url ?? "",
@@ -238,9 +264,12 @@ function NewProductForm() {
         put("tasting_notes", p.tasting_notes);
         put("pairings", p.pairings?.join(", "));
         put("polyphenols_ppm", p.polyphenols_ppm?.toString());
-        put("size_ml", p.size_ml?.toString());
         put("packaging", p.packaging);
-        put("price_usd", p.price_usd?.toString());
+        const noSizesYet = next.sizes.every((r) => !r.size_ml.trim() && !r.price.trim());
+        if (noSizesYet && (p.sizes?.length || p.size_ml != null || p.price_usd != null)) {
+          next.sizes = sizeRowsFromParsed(p);
+          added.push("sizes");
+        }
         put("acidity", p.acidity);
         put("awards", p.awards);
         if (p.flavor_tags?.length && next.flavor_tags.length === 0) {
@@ -291,6 +320,7 @@ function NewProductForm() {
       if (!res.ok) throw new Error(body.error ?? "Parsing failed");
       const p: ParsedProduct = body.parsed ?? {};
       const filled: string[] = Object.keys(p);
+      if (p.size_ml != null || p.price_usd != null || p.sizes?.length) filled.push("sizes");
       setFilledFields(filled);
       setFetchedFrom(body.fetchedFrom ?? null);
       setFromLabel(!!body.fromLabel);
@@ -313,9 +343,8 @@ function NewProductForm() {
         bitterness: p.bitterness?.toString() ?? "",
         pungency: p.pungency?.toString() ?? "",
         polyphenols_ppm: p.polyphenols_ppm?.toString() ?? "",
-        size_ml: p.size_ml?.toString() ?? "",
+        sizes: sizeRowsFromParsed(p),
         packaging: p.packaging ?? "",
-        price_usd: p.price_usd?.toString() ?? "",
         currency: p.currency ?? "USD",
         buy_url: p.buy_url ?? "",
         image_url: p.image_url ?? "",
@@ -356,6 +385,21 @@ function NewProductForm() {
       if (hy < 1990 || hy > thisYear + 1) {
         throw new Error(`Please check the harvest year — ${hy} doesn't look right.`);
       }
+      const mainBuyUrl = normalizeUrl(draft.buy_url);
+      const sizes: ProductSize[] = [];
+      for (const r of draft.sizes) {
+        if (!r.size_ml.trim() && !r.price.trim() && !r.buy_url.trim()) continue; // blank row
+        const ml = num(r.size_ml);
+        if (ml === null || ml <= 0) {
+          throw new Error("Each size needs a bottle size in ml (or remove the empty row).");
+        }
+        if (sizes.some((s) => s.size_ml === ml)) {
+          throw new Error(`The ${ml} ml size is listed twice.`);
+        }
+        const link = normalizeUrl(r.buy_url);
+        sizes.push({ size_ml: ml, price: num(r.price), ...(link ? { buy_url: link } : {}) });
+      }
+      const first = sizes[0];
       const supabase = getSupabase();
       const { data: sessionData } = await supabase.auth.getSession();
       const user = sessionData.session?.user;
@@ -383,11 +427,14 @@ function NewProductForm() {
         bitterness: num(draft.bitterness),
         pungency: num(draft.pungency),
         polyphenols_ppm: num(draft.polyphenols_ppm),
-        size_ml: num(draft.size_ml),
+        // all sizes of this oil live on ONE product; the first also fills the
+        // legacy single-size columns so older code keeps working
+        sizes,
+        size_ml: first?.size_ml ?? null,
         packaging: draft.packaging || null,
-        price_usd: num(draft.price_usd),
+        price_usd: first?.price ?? null,
         currency: draft.currency || "USD",
-        buy_url: normalizeUrl(draft.buy_url),
+        buy_url: mainBuyUrl ?? first?.buy_url ?? null,
         image_url: normalizeUrl(draft.image_url),
         organic: draft.organic,
         awards: draft.awards.trim() || null,
@@ -787,15 +834,6 @@ function NewProductForm() {
             />
           </div>
           <div>
-            <label className="label">Bottle size (ml)</label>
-            <input
-              className={"input" + wasFilled("size_ml")}
-              inputMode="numeric"
-              value={draft.size_ml}
-              onChange={(e) => setDraft({ ...draft, size_ml: e.target.value })}
-            />
-          </div>
-          <div>
             <label className="label">Packaging</label>
             <select
               className={"input" + wasFilled("packaging")}
@@ -812,11 +850,12 @@ function NewProductForm() {
               ))}
             </select>
           </div>
-          <div>
-            <label className="label">Price</label>
-            <div className="flex gap-2">
+          <div className="sm:col-span-2">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <label className="label !mb-0">Sizes &amp; prices</label>
               <select
                 className="input !w-28"
+                aria-label="Currency"
                 value={draft.currency}
                 onChange={(e) => setDraft({ ...draft, currency: e.target.value })}
               >
@@ -826,16 +865,77 @@ function NewProductForm() {
                   </option>
                 ))}
               </select>
-              <input
-                className={"input" + wasFilled("price_usd")}
-                inputMode="decimal"
-                placeholder="49.50"
-                value={draft.price_usd}
-                onChange={(e) => setDraft({ ...draft, price_usd: e.target.value })}
-              />
             </div>
+            <div className={"mt-2 space-y-2 rounded-xl" + wasFilled("sizes")}>
+              <div className="hidden grid-cols-[7rem_8rem_1fr_2rem] gap-2 px-1 text-xs font-semibold text-olive-500 sm:grid">
+                <span>Size (ml)</span>
+                <span>Price</span>
+                <span>Link for this size (optional)</span>
+                <span />
+              </div>
+              {draft.sizes.map((r, i) => {
+                const setRow = (patch: Partial<SizeRow>) =>
+                  setDraft((d) => ({
+                    ...d,
+                    sizes: d.sizes.map((x, j) => (j === i ? { ...x, ...patch } : x)),
+                  }));
+                return (
+                  <div
+                    key={i}
+                    className="grid grid-cols-2 gap-2 sm:grid-cols-[7rem_8rem_1fr_2rem]"
+                  >
+                    <input
+                      className="input"
+                      inputMode="numeric"
+                      placeholder="500"
+                      aria-label={`Size ${i + 1} in ml`}
+                      value={r.size_ml}
+                      onChange={(e) => setRow({ size_ml: e.target.value })}
+                    />
+                    <input
+                      className="input"
+                      inputMode="decimal"
+                      placeholder="49.50"
+                      aria-label={`Size ${i + 1} price`}
+                      value={r.price}
+                      onChange={(e) => setRow({ price: e.target.value })}
+                    />
+                    <input
+                      className="input col-span-2 sm:col-span-1"
+                      placeholder="Uses the buy link below if empty"
+                      aria-label={`Size ${i + 1} buy link`}
+                      value={r.buy_url}
+                      onChange={(e) => setRow({ buy_url: e.target.value })}
+                    />
+                    <button
+                      type="button"
+                      className="col-span-2 -mt-1 mb-2 text-right text-xs text-olive-500 hover:text-red-700 disabled:opacity-30 sm:col-span-1 sm:m-0 sm:text-center sm:text-sm"
+                      aria-label={`Remove size ${i + 1}`}
+                      title="Remove this size"
+                      disabled={draft.sizes.length === 1}
+                      onClick={() =>
+                        setDraft((d) => ({ ...d, sizes: d.sizes.filter((_, j) => j !== i) }))
+                      }
+                    >
+                      <span className="sm:hidden">Remove this size</span>
+                      <span className="hidden sm:inline">✕</span>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              className="mt-2 text-sm font-medium text-olive-700 underline"
+              onClick={() =>
+                setDraft((d) => ({ ...d, sizes: [...d.sizes, { ...EMPTY_SIZE }] }))
+              }
+            >
+              + Add another size
+            </button>
             <p className="mt-1 text-xs text-olive-500">
-              Price it in your own currency — buyers see it as you sell it.
+              Every bottle size of this oil stays on one listing. Price it in your own
+              currency — buyers see it as you sell it.
             </p>
           </div>
           <div>
@@ -869,7 +969,7 @@ function NewProductForm() {
             </label>
           </div>
           <div>
-            <label className="label">Buy link (your shop URL)</label>
+            <label className="label">Main buy link (your shop URL)</label>
             <input
               className={"input" + wasFilled("buy_url")}
               placeholder="https://yourfarm.com/shop/…"
