@@ -196,7 +196,7 @@ export default async function HomePage() {
             Women in Olive Oil
           </p>
           <h2 className="mt-2 font-serif text-2xl font-bold text-olive-900">
-            Members list one oil free, permanently.
+            Members list one oil free, permanently, and other oils free until July 1, 2027.
           </h2>
           <p className="mt-1 text-olive-600">
             With a member mark, wholesale visibility and click analytics.
@@ -216,7 +216,7 @@ export default async function HomePage() {
           Your oil deserves to be found by people who care what&apos;s in the bottle.
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-olive-600">
-          Founding producers list free, forever. Ten minutes to add your first oil — and
+          Your first oil lists free. Ten minutes to add it — and
           you keep the sale, the customer and the story.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">

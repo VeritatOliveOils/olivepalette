@@ -10,14 +10,14 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "For Women in Olive Oil members — Veritat, The Olive Oil Buyer's Guide",
   description:
-    "Women in Olive Oil producer-members can list one extra virgin olive oil on Veritat free, permanently, with a member mark, wholesale visibility and click analytics.",
+    "Women in Olive Oil producer-members can list one extra virgin olive oil on Veritat free, permanently, and any other oils free until July 1, 2027, with a member mark, wholesale visibility and click analytics.",
   alternates: { canonical: "https://veritat.com/wioo" },
 };
 
 const BENEFITS = [
   {
     title: "One oil listed free, permanently",
-    body: "A full Veritat Certified listing for one oil. Not a trial, and no card needed.",
+    body: "A full Veritat Certified listing for one oil. Not a trial, and no card needed. Any other oils are free until July 1, 2027, then $25 a year for the second oil and $15 a year for each one after. Different sizes of the same oil count as one.",
   },
   {
     title: "A WIOO member mark",
@@ -78,7 +78,7 @@ export default async function WiooPage() {
           Your oil, found by people who care what&apos;s in the bottle.
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-olive-100 sm:text-lg">
-          Producer-members can list one extra virgin olive oil on Veritat free, for good.
+          Producer-members can list one extra virgin olive oil on Veritat free, for good, and any other oils free until July 1, 2027.
           Buyers click through to your own shop. Veritat never takes the sale.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">

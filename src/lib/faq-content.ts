@@ -61,7 +61,7 @@ export const BUYER_FAQ: QA[] = [
 export const PRODUCER_FAQ: QA[] = [
   {
     q: "What does it cost to list my olive oil?",
-    a: "Founding producers list free, permanently — no fees and no commission on sales. After the founding group is full, new producers pay a small annual certification fee. Founding members are never charged, and that promise does not expire.",
+    a: "Your first oil is free. Additional oils are $25 a year for the second and $15 a year for each one after. Different sizes of the same oil count as one oil. Women in Olive Oil members list their first oil free, permanently, and any other oils free until July 1, 2027. Producers who joined before December 9, 2026 keep the free, no-commission terms they signed up with.",
   },
   {
     q: "How long does it take to add an oil?",
@@ -69,7 +69,7 @@ export const PRODUCER_FAQ: QA[] = [
   },
   {
     q: "Does Veritat take a commission on my sales?",
-    a: "No. Every purchase happens on your own website. We never touch the payment, the shipping or your customer relationship. The Buy button on your listing sends the shopper straight to your shop, and we count the click so you can see the traffic we send you.",
+    a: "Every purchase happens on your own website. We never touch the payment, the shipping or your customer relationship. The Buy button on your listing sends the shopper straight to your shop, and we count the click so you can see the traffic we send you. For producers who join from December 9, 2026, the first 5 sales Veritat sends you are commission-free; after that, Veritat takes 10% of each sale it sends, tracked through a link or discount code from your shop. Producers who joined before December 9, 2026 pay no commission.",
   },
   {
     q: "Why do you insist on a harvest date?",
