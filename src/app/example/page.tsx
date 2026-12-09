@@ -198,8 +198,8 @@ export default function ExamplePage() {
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-olive-100">
           Paste your product page — or photograph your back label — and Veritat reads the
-          details for you. You check them, we certify, and your oil goes live. Founding
-          producers list free, forever.
+          details for you. You check them, we certify, and your oil goes live. Your first
+          oil lists free.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link

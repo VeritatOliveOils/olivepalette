@@ -208,8 +208,8 @@ export default function ProducersPage() {
         <h2 className="font-serif text-2xl font-bold">Are you a producer?</h2>
         <p className="mx-auto mt-2 max-w-xl text-olive-100">
           Add your farm and your oils in about ten minutes — paste your product page or
-          photograph your label and we&apos;ll do the rest. Founding members are free
-          forever.
+          photograph your label and we&apos;ll do the rest. Your first oil
+          is free.
         </p>
         <Link
           href="/login?mode=signup"
