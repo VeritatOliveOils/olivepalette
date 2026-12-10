@@ -38,8 +38,20 @@ export default function BlogPage() {
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="card card-hover block p-7"
+            className="card card-hover block p-7 sm:flex sm:gap-6"
           >
+            {post.image && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={post.image.src}
+                alt={post.image.alt}
+                width={post.image.width}
+                height={post.image.height}
+                loading="lazy"
+                className="mb-4 aspect-[4/3] w-full rounded-xl object-cover sm:mb-0 sm:w-48 sm:flex-none"
+              />
+            )}
+            <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-olive-500">
               {post.displayDate} · {post.readingMinutes} min read
             </p>
@@ -48,6 +60,7 @@ export default function BlogPage() {
             </h2>
             <p className="mt-2 leading-relaxed text-olive-600">{post.excerpt}</p>
             <p className="mt-3 text-sm font-semibold text-olive-700">Read on →</p>
+            </div>
           </Link>
         ))}
       </div>

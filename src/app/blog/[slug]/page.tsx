@@ -27,6 +27,7 @@ export async function generateMetadata({
       type: "article",
       publishedTime: post.date,
       authors: ["Julie Harnish"],
+      ...(post.image ? { images: [{ url: post.image.src, width: post.image.width, height: post.image.height, alt: post.image.alt }] } : {}),
     },
   };
 }
@@ -61,6 +62,7 @@ export default async function PostPage({
     },
     mainEntityOfPage: `https://veritat.com/blog/${post.slug}`,
     keywords: post.keywords.join(", "),
+    ...(post.image ? { image: `https://veritat.com${post.image.src}` } : {}),
   };
 
   return (
@@ -85,6 +87,22 @@ export default async function PostPage({
           {post.title}
         </h1>
 
+        {post.image && (
+          <figure className="mt-8">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={post.image.src}
+              alt={post.image.alt}
+              width={post.image.width}
+              height={post.image.height}
+              className="w-full rounded-2xl object-cover"
+            />
+            {post.image.caption && (
+              <figcaption className="mt-2 text-sm text-olive-500">{post.image.caption}</figcaption>
+            )}
+          </figure>
+        )}
+
         <div className="mt-8 space-y-5 text-lg leading-relaxed text-olive-800">
           {post.body.map((block, i) => {
             if (block.type === "h2")
@@ -104,6 +122,34 @@ export default async function PostPage({
                 >
                   {block.text}
                 </blockquote>
+              );
+            if (block.type === "img")
+              return (
+                <figure key={i} className="!my-8">
+                  <div
+                    className={`grid gap-3 ${
+                      block.images.length === 1 ? "grid-cols-1" : block.images.length === 2 ? "grid-cols-2" : "grid-cols-3"
+                    }`}
+                  >
+                    {block.images.map((img) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        key={img.src}
+                        src={img.src}
+                        alt={img.alt}
+                        width={img.width}
+                        height={img.height}
+                        loading="lazy"
+                        className={`w-full rounded-2xl object-cover ${
+                          block.images.length === 1 && img.height > img.width ? "mx-auto max-w-md" : ""
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  {block.caption && (
+                    <figcaption className="mt-2 text-sm text-olive-500">{block.caption}</figcaption>
+                  )}
+                </figure>
               );
             if (block.type === "list")
               return (

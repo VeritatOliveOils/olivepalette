@@ -8,7 +8,16 @@ export type Block =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   | { type: "quote"; text: string }
-  | { type: "list"; items: string[] };
+  | { type: "list"; items: string[] }
+  /** One photo, or a row of 2–3 photos. Julie's real photos only. */
+  | { type: "img"; images: BlogImage[]; caption?: string };
+
+export interface BlogImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
 
 export interface Post {
   slug: string;
@@ -20,6 +29,8 @@ export interface Post {
   displayDate: string;
   readingMinutes: number;
   keywords: string[];
+  /** Optional photo shown under the title. Use Julie's real photos only. */
+  image?: { src: string; alt: string; width: number; height: number; caption?: string };
   body: Block[];
 }
 
@@ -32,6 +43,13 @@ export const POSTS: Post[] = [
     date: "2026-12-10",
     displayDate: "10 December 2026",
     readingMinutes: 5,
+    image: {
+      src: "/blog/chocolate-olive-oil-mousse.jpg",
+      alt: "Chocolate olive oil mousse in a white bowl, drizzled with olive oil and topped with flaky salt, on a wooden board",
+      width: 1600,
+      height: 1200,
+      caption: "My half batch, finished with a drizzle of olive oil and flaky salt.",
+    },
     keywords: [
       "chocolate olive oil mousse",
       "olive oil dessert",
@@ -68,6 +86,13 @@ export const POSTS: Post[] = [
         ]
       },
       {
+        type: "img",
+        images: [
+          { src: "/blog/chocolate-olive-oil-mousse-ingredients.jpg", alt: "The five ingredients on a wooden board: a glass of olive oil, two eggs, flaky salt, a bowl of sugar and pieces of dark chocolate", width: 1200, height: 1600 },
+        ],
+        caption: "Everything you need: olive oil, eggs, salt, sugar and 70% dark chocolate.",
+      },
+      {
         type: "h2",
         text: "Before you start"
       },
@@ -95,6 +120,15 @@ export const POSTS: Post[] = [
           "Chill. Spoon the mousse loosely into cups. For a soft, satiny mousse, chill for 20 minutes and serve. Or chill for 1 hour, then let it stand at room temperature for 40 minutes.",
           "Serve. Just before serving, add a few drops of olive oil and a few flakes of salt to each cup."
         ]
+      },
+      {
+        type: "img",
+        images: [
+          { src: "/blog/chocolate-olive-oil-mousse-pouring-oil.jpg", alt: "Olive oil being poured from a small glass into a bowl of melted dark chocolate", width: 1200, height: 1600 },
+          { src: "/blog/chocolate-olive-oil-mousse-folding.jpg", alt: "Melted chocolate being folded into beaten egg yolks with a spatula", width: 1200, height: 1600 },
+          { src: "/blog/chocolate-olive-oil-mousse-whites.jpg", alt: "Whipped egg whites being added to the chocolate mixture in a steel bowl", width: 1200, height: 1600 },
+        ],
+        caption: "Pouring the olive oil into the chocolate, folding it into the yolks, then adding the whipped whites.",
       },
       {
         type: "h2",
