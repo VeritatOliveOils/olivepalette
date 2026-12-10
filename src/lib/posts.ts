@@ -43,6 +43,12 @@ export const POSTS: Post[] = [
     date: "2026-12-17",
     displayDate: "17 December 2026",
     readingMinutes: 4,
+    image: {
+      src: "/blog/sweet-potato-stacks-hero.jpg",
+      alt: "A tall stack of crisp, golden sweet potato slices topped with fried sage leaves, in a pool of green-gold olive oil on a white plate",
+      width: 1306,
+      height: 1600,
+    },
     keywords: [
       "sweet potato stacks",
       "crispy sweet potato stacks",
@@ -82,6 +88,13 @@ export const POSTS: Post[] = [
         ]
       },
       {
+        type: "img",
+        images: [
+          { src: "/blog/sweet-potato-stacks-ingredients.jpg", alt: "A wooden board with a sweet potato, fresh sage, walnuts, black peppercorns, minced garlic, flaky salt and a small glass of olive oil", width: 1600, height: 1120 },
+        ],
+        caption: "Sweet potato, sage, garlic, walnuts, pepper, salt and olive oil.",
+      },
+      {
         type: "h2",
         text: "Method"
       },
@@ -99,6 +112,15 @@ export const POSTS: Post[] = [
         ]
       },
       {
+        type: "img",
+        images: [
+          { src: "/blog/sweet-potato-stacks-frying-sage.jpg", alt: "Whole sage leaves frying in olive oil in a small saucepan on the stove", width: 1200, height: 1600 },
+          { src: "/blog/sweet-potato-stacks-sage-garlic-oil.jpg", alt: "Chopped sage and garlic in olive oil in a small dark pan", width: 1200, height: 1600 },
+          { src: "/blog/sweet-potato-stacks-muffin-tin.jpg", alt: "Thin raw sweet potato slices with sage and pepper stacked in the cups of a muffin tin", width: 1222, height: 1600 },
+        ],
+        caption: "Frying the sage, the sage and garlic oil, and the slices stacked in the muffin tin.",
+      },
+      {
         type: "h2",
         text: "Which olive oil to use"
       },
@@ -113,6 +135,12 @@ export const POSTS: Post[] = [
       {
         type: "p",
         text: "Save a fresh, green early harvest oil for the raw drizzle at the end. A little poured over the hot stacks just before serving is where a good new oil really shows."
+      },
+      {
+        type: "img",
+        images: [
+          { src: "/blog/sweet-potato-stacks-close-up.jpg", alt: "Close-up of a finished sweet potato stack, crisp and caramelised, topped with a fried sage leaf, garlic and walnuts, in a pool of olive oil on a white plate", width: 1200, height: 1600 },
+        ],
       },
       {
         type: "h2",

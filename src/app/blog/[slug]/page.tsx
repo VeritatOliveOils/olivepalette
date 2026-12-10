@@ -95,7 +95,9 @@ export default async function PostPage({
               alt={post.image.alt}
               width={post.image.width}
               height={post.image.height}
-              className="w-full rounded-2xl object-cover"
+              className={`w-full rounded-2xl object-cover ${
+                post.image.height > post.image.width ? "mx-auto max-w-md" : ""
+              }`}
             />
             {post.image.caption && (
               <figcaption className="mt-2 text-sm text-olive-500">{post.image.caption}</figcaption>
