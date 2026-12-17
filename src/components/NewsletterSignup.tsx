@@ -65,6 +65,9 @@ export default function NewsletterSignup({
       // 23505 = already in our records; still send them to Kit to confirm
       if (error && error.code !== "23505") throw error;
       await addToKit(cleanEmail, firstName);
+      try {
+        localStorage.setItem("veritat_subscribed", "1");
+      } catch {}
       setState("done");
       setMessage("Almost done. Please check your inbox.");
     } catch {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Nav from "@/components/Nav";
+import NewsletterPopup from "@/components/NewsletterPopup";
 
 export const metadata: Metadata = {
   title: "Veritat — The Olive Oil Buyer's Guide",
@@ -95,6 +96,7 @@ export default function RootLayout({
             </p>
           </div>
         </footer>
+        <NewsletterPopup />
         <Analytics />
       </body>
     </html>
